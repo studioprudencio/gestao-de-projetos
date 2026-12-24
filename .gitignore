@@ -1,0 +1,26 @@
+# Credenciais e configurações privadas
+.env
+.env.*
+!.env.example
+/config/local.php
+/secrets/
+
+# Dependências
+/vendor/
+/node_modules/
+
+# Arquivos temporários e registros
+/tmp/
+/cache/
+/logs/
+*.log
+
+# Imagens e arquivos locais
+/uploads/
+/storage/
+
+# Ambiente de desenvolvimento
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
