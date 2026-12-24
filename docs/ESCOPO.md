@@ -1,0 +1,2 @@
+# Escopo v0.1
+Aplicação local individual, Notion como fonte única. Cadastro e edição de apontamentos com múltiplas imagens Ctrl+V; tabela com colunas configuráveis, filtros, ordenação, agrupamento, edição em células, seleção e classificação em lote; contexto de revisão herdável; galeria, painel redimensionável, modo revisão e tela cheia. Fora do escopo: usuários, parceiros, clientes, PDF, IFC, BCF, cronogramas, dashboards e IA integrada.
