@@ -7,7 +7,7 @@ final class ProjectRepository {
     public function catalog(string $kind):array {
         $keys=['projects'=>'NOTION_PROJECTS_DATA_SOURCE_ID','norms'=>'NOTION_NORMS_DATA_SOURCE_ID','collaborators'=>'NOTION_COLLABORATORS_DATA_SOURCE_ID'];
         if(!isset($keys[$kind]))throw new InvalidArgumentException('Catálogo inválido.');
-        $filter=$kind==='collaborators'?['property'=>'Status','select'=>['equals'=>'ATIVO']]:[];
+        $filter=$kind==='collaborators'?['property'=>'Status','select'=>['equals'=>'ATIVO']]:($kind==='projects'?['property'=>'Status','status'=>['equals'=>'Em Andamento']]:[]);
         $pages=$this->client->query($this->config[$keys[$kind]],$filter);
         $rows=array_map(static fn($p)=>['id'=>$p['id'],'name'=>notion_label($p)],$pages);
         usort($rows,static fn($a,$b)=>strnatcasecmp($a['name'],$b['name']));return $rows;
