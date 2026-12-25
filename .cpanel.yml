@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - /bin/mkdir -p "$HOME/gestao-projetos/public"
+    - /bin/cp -R config domain services "$HOME/gestao-projetos/"
+    - /bin/cp -R public/assets public/api "$HOME/gestao-projetos/public/"
+    - /bin/cp public/index.html "$HOME/gestao-projetos/public/index.html"
