@@ -4,8 +4,14 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 function respond(int $status,array $body):void{http_response_code($status);echo json_encode($body,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);exit;}
-if(!in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true)||!in_array($_SERVER['HTTP_HOST']??'',['127.0.0.1:8080','localhost:8080'],true))respond(403,['error'=>'Acesso local obrigatório.']);
-if(isset($_SERVER['HTTP_ORIGIN'])&&!in_array($_SERVER['HTTP_ORIGIN'],['http://127.0.0.1:8080','http://localhost:8080'],true))respond(403,['error'=>'Origem não autorizada.']);
+$host=$_SERVER['HTTP_HOST']??'';
+$local=in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true)&&in_array($host,['127.0.0.1:8080','localhost:8080'],true);
+$secure=in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true);
+$authenticated=($_SERVER['REMOTE_USER']??'')==='miguel';
+$hosted=$host==='projetos.studioprudencio.com.br'&&$secure&&$authenticated;
+if(!$local&&!$hosted)respond(403,['error'=>'Acesso autenticado via HTTPS obrigatório.']);
+$origin=($hosted?'https://':'http://').$host;
+if(isset($_SERVER['HTTP_ORIGIN'])&&$_SERVER['HTTP_ORIGIN']!==$origin)respond(403,['error'=>'Origem não autorizada.']);
 if(($_SERVER['REQUEST_METHOD']??'')!=='GET')respond(405,['error'=>'Somente leitura nesta etapa.']);
 require_once dirname(__DIR__,2).'/config/bootstrap.php';
 require_once dirname(__DIR__,2).'/services/NotionClient.php';
