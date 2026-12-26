@@ -3,7 +3,7 @@ declare(strict_types=1);
 final class IssueWrite {
     public const PROJECT='🧭 Projetos';
     public const NORMS='📝 Normas e Leis | Biblioteca';
-    public const TYPES=['REQUISITO'=>'title','DESCRIÇÃO'=>'rich_text','ENCAMINHAMENTO'=>'rich_text','TIPO'=>'select','STATUS'=>'select','PRIORIDADE'=>'select','ETAPA'=>'select','CATEGORIA'=>'multi_select','DISCIPLINA'=>'multi_select','LOCAL (CATEGORIA)'=>'multi_select','PAVIMENTO'=>'multi_select','Redator'=>'relation','Responsável'=>'relation',self::PROJECT=>'relation',self::NORMS=>'relation','PRAZO'=>'date','Link'=>'url'];
+    public const TYPES=['REQUISITO'=>'title','DESCRIÇÃO'=>'rich_text','ENCAMINHAMENTO'=>'rich_text','TIPO'=>'select','STATUS'=>'select','PRIORIDADE'=>'select','ETAPA'=>'select','CATEGORIA'=>'multi_select','DISCIPLINA'=>'multi_select','LOCAL (CATEGORIA)'=>'multi_select','PAVIMENTO'=>'multi_select','Redator'=>'relation','Responsável'=>'relation',self::PROJECT=>'relation',self::NORMS=>'relation','DATA APONTAMENTO'=>'date','DATA CONCLUSÃO'=>'date','PRAZO'=>'date','Link'=>'url'];
     public static function uuid($id):string {
         if(!is_string($id)||!preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i',$id))throw new InvalidArgumentException('ID inválido.');
         return strtolower($id);
@@ -46,12 +46,7 @@ final class IssueWrite {
             }
         }
         if($create&&(!isset($out['REQUISITO'])||!isset($out[self::PROJECT])))throw new InvalidArgumentException('Projeto e título obrigatórios.');
-        if(isset($input['STATUS'])){
-            if(($schema['DATA CONCLUSÃO']['type']??null)!=='date')throw new InvalidArgumentException('Campo de conclusão incompatível.');
-            $date=$input['STATUS']==='CONCLUÍDO'?($previous['DATA CONCLUSÃO']??''):null;
-            if($input['STATUS']==='CONCLUÍDO'&&!$date)$date=(new DateTimeImmutable('now',new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d');
-            $out['DATA CONCLUSÃO']=['date'=>$date?['start'=>$date]:null];
-        }
+        // Datas são editáveis; sugestões são feitas na interface.
         return $out;
     }
 }
