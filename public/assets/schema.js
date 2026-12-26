@@ -9,7 +9,7 @@ export const schema={
 'PAVIMENTO':['TODOS','SUBSOLO','TÉRREO','TIPO A','ROOFTOP','VOL. SUPERIOR'],
 'Redator':['Pessoa teste A','Pessoa teste B'],'Responsável':['Pessoa teste A','Pessoa teste B'],'Normas e Leis':['Norma teste A','Norma teste B'],'IMAGENS':['Com imagem','Sem imagem']};
 export const multi=new Set(['DISCIPLINA','CATEGORIA','LOCAL (CATEGORIA)','PAVIMENTO','Responsável','Normas e Leis']);
-export const fields=['REQUISITO',...Object.keys(schema),'DESCRIÇÃO','DATA APONTAMENTO','PRAZO','DATA CONCLUSÃO','ENCAMINHAMENTO','Link'];
+export const fields=['REQUISITO',...Object.keys(schema),'DESCRIÇÃO','PRANCHAS RELACIONADAS','DATA APONTAMENTO','PRAZO','DATA CONCLUSÃO','ENCAMINHAMENTO','Link'];
 export const projects=['Projeto teste A','Projeto teste B','Projeto teste C'];
 export const today=()=>new Date().toLocaleDateString('sv-SE');
 export function blank(project){return {id:crypto.randomUUID(),project,REQUISITO:'Novo apontamento',TIPO:'PENDENCIA',STATUS:'PENDENTE',PRIORIDADE:'MÉDIA','DATA APONTAMENTO':today(),images:[]}}
