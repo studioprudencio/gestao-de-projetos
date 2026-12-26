@@ -26,6 +26,7 @@ final class IssueWriter {
         if(!array_key_exists('PRANCHAS RELACIONADAS',$input))return $properties;
         $project=($input[IssueWrite::PROJECT]??$previous[IssueWrite::PROJECT]??[])[0]??'';
         if(!in_array($project,array_column($this->repo->catalog('projects'),'id'),true))throw new InvalidArgumentException('Projeto inválido para pranchas.');
+        if(!is_string($input['PRANCHAS RELACIONADAS']))throw new InvalidArgumentException('Códigos inválidos.');
         $codes=preg_split('/[,;\r\n]+/u',$input['PRANCHAS RELACIONADAS']);
         $codes=array_values(array_unique(array_filter(array_map(static fn($s)=>strtoupper(trim($s)),$codes),static fn($s)=>$s!=='')));
         if(count($codes)>100)throw new InvalidArgumentException('Máximo de 100 pranchas.');
@@ -39,12 +40,12 @@ final class IssueWriter {
                 if(!$id){$p=$this->client->request('POST','/pages',['parent'=>['type'=>'data_source_id','data_source_id'=>ProjectRepository::DRAWINGS],'properties'=>['Código da prancha'=>['title'=>[['text'=>['content'=>$code]]]],'Projeto'=>['relation'=>[['id'=>$project]]]]]);$id=$p['id'];}
                 $ids[]=['id'=>$id];
             }
-            $properties['Pranchas vinculadas']=['relation'=>$ids];
+            $properties['PRANCHAS RELACIONADAS']=['relation'=>$ids];
             return $properties;
         }finally{flock($lock,LOCK_UN);fclose($lock);}
     }
     public function create(array $input):array {
-        $properties=IssueWrite::encode($input,$this->repo->schema(),$this->catalogs($input),[],true);
+        $properties=IssueWrite::encode(array_diff_key($input,['PRANCHAS RELACIONADAS'=>true]),$this->repo->schema(),$this->catalogs($input),[],true);
         $properties=$this->drawings($input,[],$properties);
         return $this->result($this->client->request('POST','/pages',['parent'=>['type'=>'data_source_id','data_source_id'=>$this->source],'properties'=>$properties]));
     }
@@ -55,7 +56,7 @@ final class IssueWriter {
             $previous[$k]=notion_value($v);
         }
         if(isset($input[IssueWrite::PROJECT])&&$input[IssueWrite::PROJECT]!==($previous[IssueWrite::PROJECT]??[])&&!$confirmMove)throw new InvalidArgumentException('Confirme a mudança de projeto.');
-        $properties=IssueWrite::encode($input,$this->repo->schema(),$this->catalogs($input),$previous);
+        $properties=IssueWrite::encode(array_diff_key($input,['PRANCHAS RELACIONADAS'=>true]),$this->repo->schema(),$this->catalogs($input),$previous);
         if(isset($input[IssueWrite::PROJECT])&&$input[IssueWrite::PROJECT]!==($previous[IssueWrite::PROJECT]??[])&& !empty($previous['PRANCHAS RELACIONADAS'])&&!array_key_exists('PRANCHAS RELACIONADAS',$input))throw new InvalidArgumentException('Revise as pranchas antes de mudar o projeto.');
         $properties=$this->drawings($input,$previous,$properties);
         if(!$properties)return $this->result($p);
