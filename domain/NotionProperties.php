@@ -13,6 +13,7 @@ function notion_value(array $p){
         case 'relation':return array_column($p['relation']??[],'id');
         case 'date':return $p['date']['start']??'';
         case 'created_time':return $p['created_time']??'';
+        case 'checkbox':return (bool)($p['checkbox']??false);
         case 'url':return $p['url']??'';
         case 'files':return array_values(array_filter(array_map(static fn($f)=>$f['file']['url']??$f['external']['url']??null,$p['files']??[])));
         default:return null;
