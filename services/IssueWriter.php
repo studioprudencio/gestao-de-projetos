@@ -63,9 +63,9 @@ final class IssueWriter {
         $this->page($id,$expected);
         return $this->result($this->client->request('PATCH','/pages/'.$id,['properties'=>$properties]));
     }
-    public function archive(string $id,string $expected,bool $confirmed):array {
+    public function archive(string $id,string $expected,bool $confirmed,bool $restore=false,bool $delete=false):array {
         if(!$confirmed)throw new InvalidArgumentException('Confirmação obrigatória.');
         $this->page($id,$expected);
-        return $this->result($this->client->request('PATCH','/pages/'.$id,['in_trash'=>true]));
+        return $this->result($this->client->request('PATCH','/pages/'.$id,$delete?['in_trash'=>true]:['properties'=>['ARQUIVADO'=>['checkbox'=>!$restore]]]));
     }
 }
