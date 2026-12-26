@@ -12,6 +12,13 @@ final class ProjectRepository {
         $rows=array_map(static fn($p)=>['id'=>$p['id'],'name'=>notion_label($p)],$pages);
         usort($rows,static fn($a,$b)=>strnatcasecmp($a['name'],$b['name']));return $rows;
     }
+    public const DRAWINGS='44217525-4125-813d-b679-000bc68f6ad8';
+    public function drawings(string $project):array {
+        $rows=[];
+        foreach($this->client->query(self::DRAWINGS,['property'=>'Projeto','relation'=>['contains'=>$project]]) as $p){
+            $rows[]=['id'=>$p['id'],'name'=>notion_label($p)];
+        }return $rows;
+    }
     public function issues():array {
         $allowed=['REQUISITO','TIPO','STATUS','PRIORIDADE','DISCIPLINA','CATEGORIA','ETAPA','PRANCHAS RELACIONADAS','LOCAL (CATEGORIA)','PAVIMENTO','Redator','Responsável','DESCRIÇÃO','DATA','DATA APONTAMENTO','PRAZO','DATA CONCLUSÃO','ENCAMINHAMENTO','Link','IMAGENS','🧭 Projetos','📝 Normas e Leis | Biblioteca'];
         $rows=[];
