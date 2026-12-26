@@ -20,7 +20,7 @@ final class ProjectRepository {
         }return $rows;
     }
     public function issues():array {
-        $allowed=['REQUISITO','TIPO','STATUS','PRIORIDADE','DISCIPLINA','CATEGORIA','ETAPA','PRANCHAS RELACIONADAS','LOCAL (CATEGORIA)','PAVIMENTO','Redator','Responsável','DESCRIÇÃO','DATA','DATA APONTAMENTO','PRAZO','DATA CONCLUSÃO','ENCAMINHAMENTO','Link','IMAGENS','🧭 Projetos','📝 Normas e Leis | Biblioteca'];
+        $allowed=['ARQUIVADO','REQUISITO','TIPO','STATUS','PRIORIDADE','DISCIPLINA','CATEGORIA','ETAPA','PRANCHAS RELACIONADAS','LOCAL (CATEGORIA)','PAVIMENTO','Redator','Responsável','DESCRIÇÃO','DATA','DATA APONTAMENTO','PRAZO','DATA CONCLUSÃO','ENCAMINHAMENTO','Link','IMAGENS','🧭 Projetos','📝 Normas e Leis | Biblioteca'];
         $rows=[];$drawingNames=[];
         foreach($this->client->query(self::DRAWINGS) as $drawing)$drawingNames[$drawing['id']]=notion_label($drawing);
         foreach($this->client->query($this->config['NOTION_ISSUES_DATA_SOURCE_ID']) as $page){
