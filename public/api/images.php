@@ -2,7 +2,13 @@
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');
 function reply(int $status,array $body):void{http_response_code($status);echo json_encode($body,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);exit;}
-if(!in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true)||!in_array($_SERVER['HTTP_HOST']??'',['127.0.0.1:8080','localhost:8080'],true)||!in_array($_SERVER['HTTP_ORIGIN']??'',['http://127.0.0.1:8080','http://localhost:8080'],true)||($_SERVER['HTTP_X_APP_REQUEST']??'')!=='1')reply(403,['error'=>'Acesso local obrigatório.']);
+$host=$_SERVER['HTTP_HOST']??'';
+$local=in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true)&&in_array($host,['127.0.0.1:8080','localhost:8080'],true);
+$secure=in_array(strtolower((string)($_SERVER['HTTPS']??'')),['on','1'],true);
+$hosted=$host==='projetos.studioprudencio.com.br'&&$secure&&($_SERVER['REMOTE_USER']??'')==='miguel';
+if(!$local&&!$hosted)reply(403,['error'=>'Acesso autenticado via HTTPS obrigatório.']);
+$origin=($hosted?'https://':'http://').$host;
+if(($_SERVER['HTTP_ORIGIN']??'')!==$origin||($_SERVER['HTTP_X_APP_REQUEST']??'')!=='1')reply(403,['error'=>'Origem não autorizada.']);
 if(($_SERVER['REQUEST_METHOD']??'')!=='POST')reply(405,['error'=>'Método inválido.']);
 $root=dirname(__DIR__,2);$env=is_file($root.'/.env')?parse_ini_file($root.'/.env',false,INI_SCANNER_RAW):[];
 if(($env['ENABLE_NOTION_WRITES']??'')!=='1')reply(403,['error'=>'Gravação desabilitada.']);
