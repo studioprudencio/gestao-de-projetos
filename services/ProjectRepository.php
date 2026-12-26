@@ -13,7 +13,7 @@ final class ProjectRepository {
         usort($rows,static fn($a,$b)=>strnatcasecmp($a['name'],$b['name']));return $rows;
     }
     public function issues():array {
-        $allowed=['REQUISITO','TIPO','STATUS','PRIORIDADE','DISCIPLINA','CATEGORIA','ETAPA','LOCAL (CATEGORIA)','PAVIMENTO','Redator','Responsável','DESCRIÇÃO','DATA','PRAZO','DATA CONCLUSÃO','ENCAMINHAMENTO','Link','IMAGENS','🧭 Projetos','📝 Normas e Leis | Biblioteca'];
+        $allowed=['REQUISITO','TIPO','STATUS','PRIORIDADE','DISCIPLINA','CATEGORIA','ETAPA','LOCAL (CATEGORIA)','PAVIMENTO','Redator','Responsável','DESCRIÇÃO','DATA','DATA APONTAMENTO','PRAZO','DATA CONCLUSÃO','ENCAMINHAMENTO','Link','IMAGENS','🧭 Projetos','📝 Normas e Leis | Biblioteca'];
         $rows=[];
         foreach($this->client->query($this->config['NOTION_ISSUES_DATA_SOURCE_ID']) as $page){
             $row=['id'=>$page['id'],'last_edited_time'=>$page['last_edited_time']??null];
