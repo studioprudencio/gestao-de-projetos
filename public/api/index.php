@@ -22,6 +22,10 @@ try{
     $config=app_config();$repo=new ProjectRepository(new NotionClient($config['NOTION_TOKEN']),$config);
     switch($route){
         case 'projects':case 'norms':case 'collaborators':respond(200,['data'=>$repo->catalog($route)]);break;
+        case 'drawings':
+            $project=(string)($_GET['project']??'');
+            if(!in_array($project,array_column($repo->catalog('projects'),'id'),true))respond(422,['error'=>'Projeto inválido.']);
+            respond(200,['data'=>$repo->drawings($project)]);break;
         case 'issues':respond(200,['data'=>$repo->issues()]);break;
         case 'schema':respond(200,['data'=>$repo->schema()]);break;
         default:respond(404,['error'=>'Rota não encontrada.']);
