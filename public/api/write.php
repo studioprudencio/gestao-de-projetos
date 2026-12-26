@@ -27,7 +27,7 @@ try{
     switch($action){
         case 'create':$result=$writer->create($fields);break;
         case 'edit':$result=$writer->edit((string)($data['id']??''),(string)($data['expected']??''),$fields,($data['confirmMove']??false)===true);break;
-        case 'archive':$result=$writer->archive((string)($data['id']??''),(string)($data['expected']??''),($data['confirmed']??false)===true);break;
+        case 'restore':case 'delete':case 'archive':$result=$writer->archive((string)($data['id']??''),(string)($data['expected']??''),($data['confirmed']??false)===true,$action==='restore',$action==='delete');break;
         default:throw new InvalidArgumentException('Operação inválida.');
     }reply(200,['data'=>$result]);
 }catch(IssueConflict $e){reply(409,['error'=>$e->getMessage()]);}
